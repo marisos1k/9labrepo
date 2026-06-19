@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+    <changeSet id="1" author="lab9fin">
+        <createTable tableName="RESORT_BASE">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_RESORT_BASE"/>
+            </column>
+            <column name="NAME" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="lab9fin">
+        <createTable tableName="ROUTES">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_ROUTES"/>
+            </column>
+            <column name="NUMBER_" type="VARCHAR(255)"/>
+            <column name="LEN" type="DOUBLE"/>
+            <column name="RESORT_BASE_ID" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="3" author="lab9fin">
+        <createTable tableName="TOURIST">
+            <column name="ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TOURIST"/>
+            </column>
+            <column name="FULL_NAME" type="VARCHAR(255)"/>
+            <column name="BIRTH_DATE" type="DATE"/>
+            <column name="VISITED_COUNT" type="INT"/>
+            <column name="RESORT_BASE_ID" type="UUID"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="4" author="lab9fin">
+        <createTable tableName="TOURIST_ROUTES_LINK">
+            <column name="ROUTES_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TOURIST_ROUTES_LINK"/>
+            </column>
+            <column name="TOURIST_ID" type="UUID">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="PK_TOURIST_ROUTES_LINK"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="5" author="lab9fin">
+        <createIndex indexName="IDX_ROUTES_RESORT_BASE" tableName="ROUTES">
+            <column name="RESORT_BASE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="RESORT_BASE_ID" baseTableName="ROUTES"
+                                 constraintName="FK_ROUTES_ON_RESORT_BASE" referencedColumnNames="ID"
+                                 referencedTableName="RESORT_BASE"/>
+    </changeSet>
+    <changeSet id="6" author="lab9fin">
+        <createIndex indexName="IDX_TOURIST_RESORT_BASE" tableName="TOURIST">
+            <column name="RESORT_BASE_ID"/>
+        </createIndex>
+
+        <addForeignKeyConstraint baseColumnNames="RESORT_BASE_ID" baseTableName="TOURIST"
+                                 constraintName="FK_TOURIST_ON_RESORT_BASE" referencedColumnNames="ID"
+                                 referencedTableName="RESORT_BASE"/>
+    </changeSet>
+    <changeSet id="7" author="lab9fin">
+        <addForeignKeyConstraint baseColumnNames="ROUTES_ID" baseTableName="TOURIST_ROUTES_LINK"
+                                 constraintName="FK_TOUROU_ON_ROUTES" referencedColumnNames="ID"
+                                 referencedTableName="ROUTES"/>
+    </changeSet>
+    <changeSet id="8" author="lab9fin">
+        <addForeignKeyConstraint baseColumnNames="TOURIST_ID" baseTableName="TOURIST_ROUTES_LINK"
+                                 constraintName="FK_TOUROU_ON_TOURIST" referencedColumnNames="ID"
+                                 referencedTableName="TOURIST"/>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://touristListView.title"
+      focusComponent="touristsDataGrid">
+    <data>
+        <collection id="touristsDc"
+                    class="com.company.lab9fin.entity.Tourist">
+            <fetchPlan extends="_base">
+                <property name="touristToRoutes" fetchPlan="_base">
+                    <property name="resortBase" fetchPlan="_base"/>
+                </property>
+                <property name="resortBase" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="touristsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Tourist e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <multiSelectListBox itemsContainer="touristsDc"/>
+
+        <genericFilter id="genericFilter"
+                       dataLoader="touristsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="touristsDataGrid.createAction"/>
+                <button id="editButton" action="touristsDataGrid.editAction"/>
+                <button id="refreshButton" action="touristsDataGrid.refreshAction"/>
+                <button id="removeButton" action="touristsDataGrid.removeAction"/>
+                <button id="countButton" text="Количество туристов" icon="vaadin:users"/>
+                <button id="avgButton" text="Среднее кол-во маршрутов" icon="vaadin:calculator"/>
+                <button id="maxButton" text="Максимум маршрутов" icon="vaadin:arrow-up"/>
+                <button id="sumButton" text="Сумма маршрутов" icon="vaadin:plus"/>
+                <button id="showSelectedButton" text="Показать выбранного" icon="vaadin:user"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="touristsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="touristsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="touristsDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="fullName"/>
+                <column property="birthDate"/>
+                <column property="visitedCount"/>
+                <column property="resortBase"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

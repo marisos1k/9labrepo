@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://resortBaseListView.title"
+      focusComponent="resortBasesDataGrid">
+    <data>
+        <collection id="resortBasesDc"
+                    class="com.company.lab9fin.entity.ResortBase">
+            <fetchPlan extends="_base">
+                <property name="touristLocated" fetchPlan="_base"/>
+                <property name="routedBase" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="resortBasesDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from ResortBase e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="resortBasesDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="resortBasesDataGrid.createAction"/>
+                <button id="editButton" action="resortBasesDataGrid.editAction"/>
+                <button id="refreshButton" action="resortBasesDataGrid.refreshAction"/>
+                <button id="removeButton" action="resortBasesDataGrid.removeAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="resortBasesDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="resortBasesDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="resortBasesDc"
+                  columnReorderingAllowed="true"
+                  selectionMode="MULTI">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="name"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

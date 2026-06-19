@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://touristDetailView.title"
+      focusComponent="form">
+    <data>
+        <instance id="touristDc"
+                  class="com.company.lab9fin.entity.Tourist">
+            <fetchPlan extends="_base">
+                <property name="touristToRoutes" fetchPlan="_base">
+                    <property name="resortBase" fetchPlan="_base"/>
+                </property>
+                <property name="resortBase" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="touristDl"/>
+            <collection id="touristToRoutesDc" property="touristToRoutes"/>
+        </instance>
+        <collection id="filteredRoutesDc"
+                    class="com.company.lab9fin.entity.Routes"
+                    fetchPlan="_base">
+            <loader id="filteredRoutesDl">
+                <query><![CDATA[select e from Routes e where e.resortBase.id = :baseId order by e.number]]></query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+    </facets>
+    <actions>
+        <action id="saveCloseAction" type="detail_saveClose"/>
+        <action id="closeAction" type="detail_close"/>
+    </actions>
+    <layout>
+        <formLayout id="form" dataContainer="touristDc">
+            <responsiveSteps>
+                <responsiveStep minWidth="0" columns="1"/>
+                <responsiveStep minWidth="40em" columns="2"/>
+            </responsiveSteps>
+            <textField id="fullNameField" property="fullName"/>
+            <datePicker id="birthDateField" property="birthDate"/>
+            <textField id="visitedCountField" property="visitedCount"/>
+            <entityPicker id="resortBaseField" property="resortBase">
+                <actions>
+                    <action id="entityLookupAction" type="entity_lookup"/>
+                    <action id="entityClearAction" type="entity_clear"/>
+                </actions>
+            </entityPicker>
+        </formLayout>
+        <hbox id="touristToRoutesButtonsPanel" classNames="buttons-panel">
+            <button id="addRouteButton" text="Добавить маршрут" icon="vaadin:plus"/>
+            <button id="removeRouteButton" text="Удалить" icon="vaadin:minus"/>
+        </hbox>
+        <dataGrid id="touristToRoutesDataGrid"
+                  dataContainer="filteredRoutesDc" width="100%" minHeight="20em">
+            <columns>
+                <column property="number"/>
+                <column property="length"/>
+                <column property="resortBase"/>
+            </columns>
+        </dataGrid>
+        <hbox id="detailActions">
+            <button id="saveAndCloseButton" action="saveCloseAction"/>
+            <button id="closeButton" action="closeAction"/>
+        </hbox>
+    </layout>
+</view>
